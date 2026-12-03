@@ -40,6 +40,8 @@
     #zoom::backdrop { background:rgba(0,0,0,.88); }
     #zoom img { display:block; width:auto; height:auto; max-width:96vw; max-height:96vh; max-height:96dvh;
                 border:1px solid var(--line); border-radius:16px; background:#000; }
+    #zoom button { position:absolute; top:10px; right:10px; font:inherit; font-size:1rem; cursor:pointer;
+                   color:var(--fg); background:var(--bg); border:1px solid var(--muted); border-radius:999px; padding:.45rem 1rem; }
     .tbd { border:1px dashed var(--accent); border-radius:14px; padding:1rem 1.25rem; color:var(--muted); }
     .note { border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.5rem; }
     .note p { margin:0 0 .75rem; }
@@ -187,9 +189,9 @@
     <p>© 2026 Casey Mullen</p>
   </footer>
 
-  <!-- A click on a screenshot shows its full-size copy here; another click or Esc closes it; the arrow keys step through the screenshots.
-       Without this script the link opens the full-size image itself. -->
-  <dialog id="zoom"><img alt="" /></dialog>
+  <!-- A click on a screenshot shows its full-size copy here. The Close button, a click anywhere, Esc or the browser's Back closes it;
+       the arrow keys step through the screenshots. Without this script the link opens the full-size image itself. -->
+  <dialog id="zoom"><button type="button">Close &times;</button><img alt="" /></dialog>
   <script>
     (function () {
       var links = Array.prototype.slice.call(document.querySelectorAll('.shots a'));
@@ -201,9 +203,14 @@
         big.alt = links[at].querySelector('img').alt;
       }
       links.forEach(function (a, i) {
-        a.addEventListener('click', function (e) { e.preventDefault(); show(i); dlg.showModal(); });
+        a.addEventListener('click', function (e) {
+          e.preventDefault(); show(i); dlg.showModal();
+          history.pushState({ zoom: true }, '');   // so Back closes the screenshot instead of leaving the page
+        });
       });
       dlg.addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('close', function () { if (history.state && history.state.zoom) history.back(); });
+      window.addEventListener('popstate', function () { if (dlg.open) dlg.close(); });
       dlg.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight') show(at + 1);
         if (e.key === 'ArrowLeft') show(at - 1);
