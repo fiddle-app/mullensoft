@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Jam Buddy | Mullensoft</title>
-  <meta name="description" content="Jam Buddy is a jam companion for old-time and fiddle players. Plan jams, pull up the right tune list on the spot, and keep track of what you played and who you played it with." />
+  <meta name="description" content="Jam Buddy manages your library of tunes, recordings, and related info. An interactive tune list for your jams. A practice list for home. No account. No subscription." />
 
   <!-- Tokens mirror the mullensoft.com landing (placeholder system; see mullensoft/README). -->
+  <!-- The text mirrors the App Store listing: tune-family apps/jam-buddy/specs/jam-buddy-submission.md. Change the two together. -->
   <style>
     :root { --bg:#1b1a17; --fg:#f4f1ea; --muted:#a8a194; --accent:#c8783c; --line:#3a372f; }
     * { box-sizing:border-box; }
@@ -20,23 +21,21 @@
     header .eyebrow a { color:var(--muted); text-decoration:none; }
     header .eyebrow a:hover { color:var(--accent); }
     h1 { font-size:clamp(1.8rem,5vw,2.6rem); margin:0; }
-    .badge { display:inline-block; margin-top:.75rem; font-size:.72rem;
-             text-transform:uppercase; letter-spacing:1px; color:var(--muted);
-             border:1px solid var(--line); border-radius:999px; padding:.15rem .55rem; }
+    header .sub { color:var(--muted); font-size:1.1rem; margin:.4rem 0 0; }
+    .get { margin:1.1rem 0 0; }
     main { width:100%; max-width:680px; padding:1.5rem 1.5rem 4rem; }
-    section { margin:2rem 0; }
+    section { margin:2.25rem 0; }
     h2 { font-size:1.25rem; margin:0 0 .75rem; border-bottom:1px solid var(--line); padding-bottom:.4rem; }
     .lead { font-size:1.1rem; }
-    ul.feat { list-style:none; padding:0; margin:0; display:grid; gap:1rem; }
-    ul.feat li { border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.4rem; }
-    ul.feat strong { display:block; font-size:1.05rem; }
-    ul.feat p { margin:.35rem 0 0; }
-    .shots { display:grid; gap:1.5rem; grid-template-columns:1fr; margin:0; }
-    @media (min-width:560px) { .shots { grid-template-columns:1fr 1fr; } }
-    figure { margin:0; }
+    main ul { margin:.5rem 0; padding-left:1.2rem; }
+    main li { margin:.35rem 0; }
+    .shots { display:grid; gap:1rem; grid-template-columns:repeat(2,1fr); margin:1.25rem 0 0; }
+    @media (min-width:560px) { .shots { grid-template-columns:repeat(3,1fr); } }
+    figure { margin:0; min-width:0; }
     figure img { width:100%; height:auto; display:block;
                  border:1px solid var(--line); border-radius:16px; background:#000; }
-    figcaption { color:var(--muted); font-size:.9rem; margin-top:.6rem; }
+    figcaption { color:var(--muted); font-size:.9rem; margin-top:.5rem; }
+    .tbd { border:1px dashed var(--accent); border-radius:14px; padding:1rem 1.25rem; color:var(--muted); }
     .note { border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.5rem; }
     .note p { margin:0 0 .75rem; }
     .note p:last-child { margin-bottom:0; }
@@ -48,61 +47,131 @@
   <header>
     <p class="eyebrow"><a href="../">Mullensoft</a></p>
     <h1>Jam Buddy</h1>
-    <span class="badge">Coming soon</span>
+    <p class="sub">Track and record tunes in jams</p>
+    <!-- TBD: the App Store link, once the app has a store page. -->
+    <p class="get tbd">TBD: App Store link</p>
   </header>
 
   <main>
-    <p class="lead">Helping you out in a jam. Jam Buddy is the phone-sized companion for old-time and fiddle jams. It knows which jams are coming up, which tunes you can lead and which you can follow, and what got played once the night is over.</p>
+    <p class="lead">900+ tunes, many with recordings and other info. Sorted by key, tuning, status, and favorites. Check off tunes as you play them and send everyone a jam report afterwards.</p>
+    <p>Jam Buddy ("JB") manages your library of tunes, recordings, and related info. An interactive tune list for your jams. A practice list for home. No account. No subscription.</p>
+    <p>JB helps you before, during, and after your jams.</p>
 
     <section>
-      <h2>What it does</h2>
-      <ul class="feat">
-        <li>
-          <strong>Your jams, upcoming and past</strong>
-          <p>Recurring sessions and one-offs live side by side, with a countdown to the next one and a record of the last ones. Each has its key and tuning right in the title.</p>
-        </li>
-        <li>
-          <strong>The right tune list, on the spot</strong>
-          <p>Filter to the jam's key and tuning, then search. Tunes group by whether you can <em>lead</em> them or just <em>play</em> them, so you know what you can call when it's your turn.</p>
-        </li>
-        <li>
-          <strong>Check them off as they go by</strong>
-          <p>Tap a tune as it's played and it strikes through and drops into the played count, so by the end of the night you have a set list of what you played.</p>
-        </li>
-        <li>
-          <strong>Record straight from the jam</strong>
-          <p>Hit record without leaving the tune list. Takes land against the jam and the tune, ready to review at home.</p>
-        </li>
-        <li>
-          <strong>Friends, learning, and stats</strong>
-          <p>Track who you play with, what you're currently learning, and how your repertoire is growing over time.</p>
-        </li>
+      <h2>Video</h2>
+      <!-- TBD: the YouTube link. -->
+      <p class="tbd">TBD: YouTube video link</p>
+    </section>
+
+    <section>
+      <h2>Before you jam</h2>
+      <ul>
+        <li>Start with "Tune Commons", an included list of 900+ tunes. Updated in future releases.</li>
+        <li>Set a status for each tune: Can lead, Can play, Familiar, Unfamiliar, Hidden, or Unreviewed.</li>
+        <li>Sort by key, tuning, and status. Star your favorites.</li>
+        <li>Define your own searches by key, tuning, and mode. The defaults suit old-time fiddle tunes, and Bluegrass and Celtic players can set up their own.</li>
+        <li>Mark tunes "Want to learn" or "Needs review" and give them a priority. The "Practice" screen lists them in that order.</li>
+        <li>Slow down and pitch-shift recordings. Set a start and end, add bookmarks, and loop between them.</li>
+        <li>Add source, region, structure, and other notes.</li>
+        <li>Look up a tune on Slippery Hill, YouTube, Tune Archive, The Session, and other sites with one tap, and save what you find as a link on the tune.</li>
+        <li>Manage local recordings and keep them in your iCloud library.</li>
+        <li>Jams: Define each by place (GPS), recurring schedule, or both. The Home screen shows your upcoming jams, and each past jam keeps its dated report.</li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="img/01-home.png" width="660" height="1434" alt="Jam Buddy Home screen: a Start a jam button, two upcoming jams with countdowns, and the Jams, Tunes, Friends, Recordings, Practice and Stats tiles." />
+          <figcaption>Home</figcaption>
+        </figure>
+        <figure>
+          <img src="img/04-tunes.png" width="660" height="1434" alt="The Tunes screen: a search box over 900 tunes, the filter Status of Familiar and above, and 26 matching tunes grouped by key with a status dot and a star on each." />
+          <figcaption>Tunes</figcaption>
+        </figure>
+        <figure>
+          <img src="img/05-tune-details.png" width="660" height="1434" alt="The Details screen for Kitchen Girl: key A modal, tuning AEAE, status Can lead, three recordings, and web searches for Slippery Hill, YouTube, Tune Archive, Strum Machine, TuneVault, The Session and abcnotation.com." />
+          <figcaption>Details</figcaption>
+        </figure>
+        <figure>
+          <img src="img/06-edit-recording.png" width="660" height="1434" alt="A recording of Kitchen Girl: its waveform, Speed and Pitch sliders, Set Start and Set End buttons, Normalize volume, and Marks." />
+          <figcaption>A recording</figcaption>
+        </figure>
+        <figure>
+          <img src="img/08-jams.png" width="660" height="1434" alt="The Jams screen: eight jams, some with a place and a recurring schedule such as Every Thursday." />
+          <figcaption>Jams</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>In a jam</h2>
+      <p>Tap "Start a jam". JB suggests the right one from your location or the jam's schedule.</p>
+      <ul>
+        <li>Tunes grouped by key, tuning, and status, favorites first. Type to filter.</li>
+        <li>Check off tunes as you play them. JB builds a "jam report" (see below) and tracks stats.</li>
+        <li>Add tunes on the fly with two taps.</li>
+        <li>Hear how a tune starts using your local recordings or links (Slippery Hill, YouTube, Apple Music, etc.).</li>
+        <li>Links to Strum Machine (for chords), sheet music, etc.</li>
+        <li>Record from a tune's page and the recording is linked to that tune, or link it afterwards.</li>
+        <li>Record the whole jam... the recording resumes after a video or other interruption. Recordings during a jam are linked to the jam report.</li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="img/02-jam-in-progress.png" width="660" height="1434" alt="The Home screen during a jam: a Jam in progress card for Thursday Porch Jam with Back to the jam and End buttons." />
+          <figcaption>Jam in progress</figcaption>
+        </figure>
+        <figure>
+          <img src="img/03-jam-tune-list.png" width="660" height="1434" alt="The tune list in a jam, filtered to A modal: tunes grouped under Can lead, Can play, Familiar and Unreviewed, three of them checked off and struck through." />
+          <figcaption>The tune list in a jam</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>After the jam</h2>
+      <p>The "jam report" lists tunes played, with links to each tune's reference recordings. Copy it into an email to the participants. Folks really appreciate this service!</p>
+      <p>The "Stats" screen counts every play in every jam. Filter by jam and by time span, then copy the list, e.g. for a "What we played this year" retrospective. Each jam also has an "all-events" report.</p>
+      <div class="shots">
+        <figure>
+          <img src="img/07-jam-report.png" width="660" height="1434" alt="A jam report for Thursday Porch Jam: the tunes played in A modal and in D, and who was there." />
+          <figcaption>Jam report</figcaption>
+        </figure>
+        <!-- TBD: Casey's screenshot of the jam report pasted into an email (img/jam-report-email.png). -->
+        <figure class="tbd">TBD: screenshot of the jam report in an email</figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Other features</h2>
+      <ul>
+        <li>Tuner: JB's tuner is better at fine-tuning than your clip-on and (unlike other apps) doesn't interrupt recordings.</li>
+        <li>Friends: Private notes, to help you remember the name of that banjo player with the funny hat you met two years ago at Clifftop.</li>
       </ul>
     </section>
 
     <section>
-      <h2>A look at it</h2>
-      <div class="shots">
-        <figure>
-          <img src="img/home.png" alt="Jam Buddy home screen showing a Start a jam button, upcoming jams with countdowns, recent jams, and the Jams, Tunes, Friends, Media, Learning, and Stats sections." />
-          <figcaption>Home: upcoming jams, recent jams, and the rest of your library a tap away.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/jam-tunes.png" alt="Jam Buddy tune list during a jam, filtered to the key of D, showing Can Lead and Can Play groups with tunes checked off as played." />
-          <figcaption>In a jam: filtered to the key, split into what you can lead and what you can play, checked off as you go.</figcaption>
-        </figure>
-      </div>
+      <h2>Part of the tune-sync family</h2>
+      <p>Jam Buddy is one of the <a href="../tune-sync-apps/">tune-sync apps</a>. Timeliner (Windows, Mac, and iPad) and Timeliner Mini (iPhone) share the same iCloud library.</p>
+      <p>Even if you use no other app, your iCloud library backs up your tunes and recordings.</p>
+      <p>Sync looking stuck? See <a href="../cloud-sync-tips/">Cloud Sync Tips</a>.</p>
+    </section>
+
+    <section>
+      <h2>Your data</h2>
+      <p>We have no servers and hold none of your data. No ads. No analytics. Your data is stored in open formats (SQLite and JSON) that other apps can read, not locked away in a proprietary format.</p>
+    </section>
+
+    <section>
+      <h2>Future features</h2>
+      <ul>
+        <li>Export portions of your library to share with friends.</li>
+        <li>Contribute new tunes or data on existing tunes to the "Tune Commons" tunelist and receive updates from "Tune Commons". Share with the community!</li>
+        <li>Define and print paper tune lists.</li>
+        <li>More export and import formats.</li>
+      </ul>
     </section>
 
     <section class="note">
       <h2>Support and privacy</h2>
       <p><a href="support/">Support</a> · <a href="privacy/">Privacy policy</a> · <a href="mailto:mullensoft+jb@gmail.com">mullensoft+jb@gmail.com</a></p>
-    </section>
-
-    <section class="note">
-      <h2>Part of the tune-sync family</h2>
-      <p>Jam Buddy is one of the <a href="../tune-sync-apps/">tune-sync apps</a>. Point it at the same shared folder in your cloud drive as Tune Hub, Timeliner, and Practice Buddy, and your tunes, recordings, and practice data flow between them. Nothing is stored on our servers.</p>
-      <p>Sync looking stuck? See <a href="../cloud-sync-tips/">Cloud Sync Tips</a>.</p>
     </section>
   </main>
 
