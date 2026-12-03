@@ -35,6 +35,11 @@
     figure img { width:100%; height:auto; display:block;
                  border:1px solid var(--line); border-radius:16px; background:#000; }
     figcaption { color:var(--muted); font-size:.9rem; margin-top:.5rem; }
+    .shots a { display:block; cursor:zoom-in; }
+    #zoom { border:0; padding:0; background:transparent; max-width:none; max-height:none; overflow:hidden; cursor:zoom-out; }
+    #zoom::backdrop { background:rgba(0,0,0,.88); }
+    #zoom img { display:block; width:auto; height:auto; max-width:96vw; max-height:96vh; max-height:96dvh;
+                border:1px solid var(--line); border-radius:16px; background:#000; }
     .tbd { border:1px dashed var(--accent); border-radius:14px; padding:1rem 1.25rem; color:var(--muted); }
     .note { border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.5rem; }
     .note p { margin:0 0 .75rem; }
@@ -79,23 +84,23 @@
       </ul>
       <div class="shots">
         <figure>
-          <img src="img/01-home.png" width="660" height="1434" alt="Jam Buddy Home screen: a Start a jam button, two upcoming jams with countdowns, and the Jams, Tunes, Friends, Recordings, Practice and Stats tiles." />
+          <a href="img/full/01-home.png"><img src="img/01-home.png" width="660" height="1434" alt="Jam Buddy Home screen: a Start a jam button, two upcoming jams with countdowns, and the Jams, Tunes, Friends, Recordings, Practice and Stats tiles." /></a>
           <figcaption>Home</figcaption>
         </figure>
         <figure>
-          <img src="img/04-tunes.png" width="660" height="1434" alt="The Tunes screen: a search box over 900 tunes, the filter Status of Familiar and above, and 26 matching tunes grouped by key with a status dot and a star on each." />
+          <a href="img/full/04-tunes.png"><img src="img/04-tunes.png" width="660" height="1434" alt="The Tunes screen: a search box over 900 tunes, the filter Status of Familiar and above, and 26 matching tunes grouped by key with a status dot and a star on each." /></a>
           <figcaption>Tunes</figcaption>
         </figure>
         <figure>
-          <img src="img/05-tune-details.png" width="660" height="1434" alt="The Details screen for Kitchen Girl: key A modal, tuning AEAE, status Can lead, three recordings, and web searches for Slippery Hill, YouTube, Tune Archive, Strum Machine, TuneVault, The Session and abcnotation.com." />
+          <a href="img/full/05-tune-details.png"><img src="img/05-tune-details.png" width="660" height="1434" alt="The Details screen for Kitchen Girl: key A modal, tuning AEAE, status Can lead, three recordings, and web searches for Slippery Hill, YouTube, Tune Archive, Strum Machine, TuneVault, The Session and abcnotation.com." /></a>
           <figcaption>Details</figcaption>
         </figure>
         <figure>
-          <img src="img/06-edit-recording.png" width="660" height="1434" alt="A recording of Kitchen Girl: its waveform, Speed and Pitch sliders, Set Start and Set End buttons, Normalize volume, and Marks." />
+          <a href="img/full/06-edit-recording.png"><img src="img/06-edit-recording.png" width="660" height="1434" alt="A recording of Kitchen Girl: its waveform, Speed and Pitch sliders, Set Start and Set End buttons, Normalize volume, and Marks." /></a>
           <figcaption>A recording</figcaption>
         </figure>
         <figure>
-          <img src="img/08-jams.png" width="660" height="1434" alt="The Jams screen: eight jams, some with a place and a recurring schedule such as Every Thursday." />
+          <a href="img/full/08-jams.png"><img src="img/08-jams.png" width="660" height="1434" alt="The Jams screen: eight jams, some with a place and a recurring schedule such as Every Thursday." /></a>
           <figcaption>Jams</figcaption>
         </figure>
       </div>
@@ -115,11 +120,11 @@
       </ul>
       <div class="shots">
         <figure>
-          <img src="img/02-jam-in-progress.png" width="660" height="1434" alt="The Home screen during a jam: a Jam in progress card for Thursday Porch Jam with Back to the jam and End buttons." />
+          <a href="img/full/02-jam-in-progress.png"><img src="img/02-jam-in-progress.png" width="660" height="1434" alt="The Home screen during a jam: a Jam in progress card for Thursday Porch Jam with Back to the jam and End buttons." /></a>
           <figcaption>Jam in progress</figcaption>
         </figure>
         <figure>
-          <img src="img/03-jam-tune-list.png" width="660" height="1434" alt="The tune list in a jam, filtered to A modal: tunes grouped under Can lead, Can play, Familiar and Unreviewed, three of them checked off and struck through." />
+          <a href="img/full/03-jam-tune-list.png"><img src="img/03-jam-tune-list.png" width="660" height="1434" alt="The tune list in a jam, filtered to A modal: tunes grouped under Can lead, Can play, Familiar and Unreviewed, three of them checked off and struck through." /></a>
           <figcaption>The tune list in a jam</figcaption>
         </figure>
       </div>
@@ -131,11 +136,11 @@
       <p>The "Stats" screen counts every play in every jam. Filter by jam and by time span, then copy the list, e.g. for a "What we played this year" retrospective. Each jam also has an "all-events" report.</p>
       <div class="shots">
         <figure>
-          <img src="img/07-jam-report.png" width="660" height="1434" alt="A jam report for Thursday Porch Jam: the tunes played in A modal and in D, and who was there." />
+          <a href="img/full/07-jam-report.png"><img src="img/07-jam-report.png" width="660" height="1434" alt="A jam report for Thursday Porch Jam: the tunes played in A modal and in D, and who was there." /></a>
           <figcaption>Jam report</figcaption>
         </figure>
         <figure>
-          <img src="img/jam-report-email.png" width="660" height="1090" alt="The same jam report pasted into an email: the tunes played in A modal and in D, links to recordings on YouTube and Slippery Hill under Abe's Retreat and Sally Ann, and who was there." />
+          <a href="img/full/jam-report-email.png"><img src="img/jam-report-email.png" width="660" height="1090" alt="The same jam report pasted into an email: the tunes played in A modal and in D, links to recordings on YouTube and Slippery Hill under Abe's Retreat and Sally Ann, and who was there." /></a>
           <figcaption>The jam report in an email</figcaption>
         </figure>
       </div>
@@ -181,5 +186,29 @@
     <p><a href="../">Mullensoft</a> · <a href="../tune-sync-apps/">Tune-Sync Apps</a> · <a href="../cloud-sync-tips/">Cloud Sync Tips</a> · <a href="support/">Support</a> · <a href="privacy/">Privacy</a></p>
     <p>© 2026 Casey Mullen</p>
   </footer>
+
+  <!-- A click on a screenshot shows its full-size copy here; another click or Esc closes it; the arrow keys step through the screenshots.
+       Without this script the link opens the full-size image itself. -->
+  <dialog id="zoom"><img alt="" /></dialog>
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.shots a'));
+      var dlg = document.getElementById('zoom'), big = dlg.querySelector('img'), at = 0;
+      if (!dlg.showModal) return;
+      function show(i) {
+        at = (i + links.length) % links.length;
+        big.src = links[at].href;
+        big.alt = links[at].querySelector('img').alt;
+      }
+      links.forEach(function (a, i) {
+        a.addEventListener('click', function (e) { e.preventDefault(); show(i); dlg.showModal(); });
+      });
+      dlg.addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') show(at + 1);
+        if (e.key === 'ArrowLeft') show(at - 1);
+      });
+    })();
+  </script>
 </body>
 </html>
