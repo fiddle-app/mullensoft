@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Tune-Sync Apps | Mullensoft</title>
-  <meta name="description" content="The Mullensoft apps that can share one library of tunes and recordings: Timeliner, Timeliner Mini, and Jam Buddy." />
+  <meta name="description" content="The Mullensoft apps that can share one library of tunes and recordings: Timeliner, Timeliner Mini, and Jam Buddy. How the shared library works." />
 
   <!-- Tokens mirror the mullensoft.com landing (placeholder system; see mullensoft/README). -->
   <style>
@@ -27,6 +27,11 @@
     .app strong { font-size:1.1rem; display:block; }
     .app .on { color:var(--muted); font-size:.9rem; }
     .app p { margin:.4rem 0 0; color:var(--fg); }
+    .app.soon { border-style:dashed; }
+    .badge { float:right; font-size:.72rem; text-transform:uppercase; letter-spacing:1px;
+             color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:.1rem .6rem; }
+    .how p { margin:.75rem 0 0; }
+    .how p:first-of-type { margin-top:0; }
     .note { border:1px solid #3a372f; border-radius:14px; padding:1.25rem 1.5rem; }
     footer { color:var(--muted); font-size:.85rem; padding:0 1.5rem 2.5rem; text-align:center; }
     footer a { color:var(--muted); }
@@ -63,9 +68,36 @@
       </ul>
     </section>
 
+    <section>
+      <h2>Coming soon</h2>
+      <ul class="apps">
+        <li class="app soon">
+          <span class="badge">Coming soon</span>
+          <strong>Tune Hub</strong>
+          <span class="on">Windows and Mac</span>
+          <p>A desktop app for managing your library of tunes and recordings.</p>
+        </li>
+        <li class="app soon">
+          <span class="badge">Coming soon</span>
+          <strong>Tune Sync CLI</strong>
+          <span class="on">Windows and Mac</span>
+          <p>A command-line app that works with your shared library. It is designed to be used by AI agents. You ask an agent to look something up or to make a change, and the agent runs the commands.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="how">
+      <h2>How the apps share your data</h2>
+      <p>Your library holds your tunes, recordings, jams, practice lists and Timeliner projects.</p>
+      <p>Each app on each device keeps its own full copy of the library, so every app works without a connection.</p>
+      <p>When you change something, the app writes the change as a small file in a folder named TuneSync in your cloud drive. Your cloud drive carries that file to your other devices, and the apps there read it and make the same change. How soon a change appears depends on how fast your cloud drive moves the file.</p>
+      <p>Recordings are much larger, so they are kept as ordinary audio and video files in a folder named TuneMedia, beside TuneSync. Your other devices download a recording from there.</p>
+      <p>There is no account to create and nothing is stored on our servers. Your data stays on your devices and in your own cloud drive, which also makes your cloud drive the backup of your library.</p>
+    </section>
+
     <section class="note">
       <h2>One shared library, several apps</h2>
-      <p>A shared library is two folders, TuneSync and TuneMedia, that the app creates inside the folder you choose. Nothing is stored on our servers.</p>
+      <p>A shared library is two folders, TuneSync and TuneMedia, that the app creates inside the folder you choose.</p>
       <p style="margin-top:.75rem">To set one up, choose "Create a new shared library" in the first app. In each of the others, choose "Connect to an existing library" and pick the folder that holds TuneSync and TuneMedia. Both choices are on the first-launch screen and in Settings under "Library setup".</p>
       <p style="margin-top:.75rem">Each app also works alone. Choose "Start without a shared library" and your library stays on that device. You can create a shared library from it later.</p>
       <p style="margin-top:.75rem">Seeing sync get stuck? See <a href="../cloud-sync-tips/">Cloud Sync Tips</a>.</p>
