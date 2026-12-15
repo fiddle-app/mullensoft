@@ -308,36 +308,6 @@ body.page-home .app.has-badge:focus-within .go {
   color: var(--cream);
 }
 
-body.page-home .app .stores {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  pointer-events: auto;
-}
-
-body.page-home .app .stores a {
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
-  border-radius: 6px;
-  transition: opacity 0.14s ease, transform 0.14s ease;
-}
-
-body.page-home .app .stores img {
-  height: 36px;
-  width: auto;
-  display: block;
-}
-
-body.page-home .app .stores a:hover,
-body.page-home .app .stores a:focus-visible {
-  opacity: 0.92;
-  transform: translateY(-1px);
-  outline: 2px solid var(--pumpkin);
-  outline-offset: 2px;
-}
-
 body.page-home footer {
   padding-top: 1.25rem;
   padding-bottom: 2.75rem;
