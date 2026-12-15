@@ -833,13 +833,13 @@ body.page-doc h2 {
   color: var(--cream);
 }
 
-body.page-app h2::before,
-body.page-doc h2::before {
+/* Section numbers: privacy policies only */
+body.page-policy h2::before {
   content: counter(section-num, decimal-leading-zero);
   font-family: var(--mono);
   font-size: 0.86rem;
   font-weight: 500;
-  color: var(--pumpkin);
+  color: var(--cream-soft);
   letter-spacing: 0.06em;
   flex: 0 0 auto;
 }
