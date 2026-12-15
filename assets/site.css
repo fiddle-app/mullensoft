@@ -899,36 +899,6 @@ ul.feat p {
 }
 
 /* The app list on doc pages (Tune-Sync Apps) uses the Home page's .apps/.app rules above, plus these. */
-.app .stores {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  pointer-events: auto;
-}
-
-.app .stores a {
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
-  border-radius: 6px;
-  transition: opacity 0.14s ease, transform 0.14s ease;
-}
-
-.app .stores img {
-  height: 36px;
-  width: auto;
-  display: block;
-}
-
-.app .stores a:hover,
-.app .stores a:focus-visible {
-  opacity: 0.92;
-  transform: translateY(-1px);
-  outline: 2px solid var(--pumpkin);
-  outline-offset: 2px;
-}
-
 .app .app-desc {
   flex: 0 0 100%;
   margin: 0;
@@ -975,10 +945,6 @@ body.page-doc .app {
     padding-left: 0;
   }
 
-  .app .stores {
-    order: 2;
-    margin-top: 0.6rem;
-  }
 }
 
 /* Tables */
