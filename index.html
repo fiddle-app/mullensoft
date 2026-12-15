@@ -5,91 +5,100 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MullenSoft: Apps for fiddlers and their friends</title>
   <meta name="description" content="MullenSoft: a family of apps for fiddlers and their friends." />
-
-  <!--
-    PLACEHOLDER STYLING ONLY.
-    Before a real launch, replace this inline CSS with the shared design system:
-    _shared/design/*.css (tokens, fonts, icons). See README TODO + the family
-    "reuse-from-start" rule in fiddle/CLAUDE.md.
-  -->
-  <style>
-    :root { --bg:#1b1a17; --fg:#f4f1ea; --muted:#a8a194; --accent:#c8783c; --line:#3a372f; }
-    * { box-sizing:border-box; }
-    body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;
-           background:var(--bg); color:var(--fg);
-           display:flex; flex-direction:column; align-items:center; min-height:100svh; }
-    header { text-align:center; padding:4rem 1.5rem 2rem; }
-    h1 { font-size:clamp(2rem,6vw,3.25rem); margin:0 0 .5rem; letter-spacing:.5px; }
-    header p { color:var(--muted); margin:0; font-size:1.15rem; }
-    main { width:100%; max-width:680px; padding:0 1.5rem 3rem; }
-    .apps { list-style:none; padding:0; margin:2.5rem 0 0; display:grid; gap:1rem; }
-    .app { position:relative; border:1px solid var(--line); border-radius:14px;
-           padding:1.25rem 1.5rem; transition:border-color .15s, transform .15s; }
-    .app strong { font-size:1.15rem; display:block; }
-    .app .tag { display:block; color:var(--muted); margin-top:.3rem; font-size:.95rem; }
-    /* Live (clickable) app — whole card is a link via the stretched anchor */
-    .app.live a { color:var(--fg); text-decoration:none; }
-    .app.live a::after { content:""; position:absolute; inset:0; }
-    .app.live:hover { border-color:var(--accent); transform:translateY(-2px); }
-    .app.live .go { color:var(--accent); font-size:.9rem; margin-top:.6rem; display:inline-block; }
-    /* Extra per-card links (store badges etc.) — lifted above the stretched anchor */
-    .app .stores { position:relative; z-index:1; display:inline-block;
-                   margin:.6rem 0 0 1.25rem; font-size:.9rem; }
-    .app .stores a { color:var(--accent); }
-    /* Coming-soon apps — muted, not clickable */
-    .app.soon { opacity:.68; }
-    .badge { position:absolute; top:1rem; right:1.25rem; font-size:.72rem;
-             text-transform:uppercase; letter-spacing:1px; color:var(--muted);
-             border:1px solid var(--line); border-radius:999px; padding:.15rem .55rem; }
-    footer { color:var(--muted); font-size:.95rem; padding:1rem 1.5rem 3rem; text-align:center; }
-  </style>
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
-<body>
+<body class="page-home">
   <header>
-    <h1>MullenSoft</h1>
-    <p>Apps for fiddlers and their friends.</p>
+    <div class="masthead">
+      <h1>MullenSoft</h1>
+      <p>Apps for fiddlers and their friends.</p>
+    </div>
   </header>
 
   <main>
     <ul class="apps">
       <li class="app live">
-        <a href="https://fiddle-app.github.io/ear">
-          <strong>Ear Tuner</strong>
-          <span class="tag">Ear training and pitch discrimination.</span>
-          <span class="go">Open →</span>
+        <a class="app-link" href="https://fiddle-app.github.io/ear">
+          <img class="app-icon" src="assets/icons/ear-tuner.png" width="48" height="48" alt="" aria-hidden="true" />
+          <div class="app-meta">
+            <span class="app-title-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong>Ear Tuner</strong>
+            </span>
+            <span class="tag">Ear training and pitch discrimination.</span>
+          </div>
         </a>
-        <span class="stores"><a href="https://apps.apple.com/us/app/ear-tuner-intonation-training/id6785302288" target="_blank" rel="noopener">App&nbsp;Store&nbsp;→</a></span>
+        <div class="app-actions">
+          <span class="go" aria-hidden="true">Open →</span>
+          <span class="stores"><a href="https://apps.apple.com/us/app/ear-tuner-intonation-training/id6785302288" target="_blank" rel="noopener">App&nbsp;Store&nbsp;→</a></span>
+        </div>
       </li>
+
       <li class="app live">
-        <a href="jambuddy/">
-          <strong>Jam Buddy</strong>
-          <span class="tag">Helping you out in a jam.</span>
-          <span class="go">Learn more &rarr;</span>
+        <a class="app-link" href="jambuddy/">
+          <img class="app-icon" src="assets/icons/jam-buddy.png" width="48" height="48" alt="" aria-hidden="true" />
+          <div class="app-meta">
+            <span class="app-title-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong>Jam Buddy</strong>
+            </span>
+            <span class="tag">Helping you out in a jam.</span>
+          </div>
         </a>
-        <span class="stores"><a href="https://apps.apple.com/app/jam-buddy-tune-library/id6787976878" target="_blank" rel="noopener">App&nbsp;Store&nbsp;→</a></span>
+        <div class="app-actions">
+          <span class="go" aria-hidden="true">Learn more &rarr;</span>
+          <span class="stores"><a href="https://apps.apple.com/app/jam-buddy-tune-library/id6787976878" target="_blank" rel="noopener">App&nbsp;Store&nbsp;→</a></span>
+        </div>
       </li>
-      <li class="app live">
-        <span class="badge">Coming soon</span>
-        <a href="https://youtu.be/Ts8q0VvgHOk" target="_blank" rel="noopener">
-          <strong>Timeliner</strong>
-          <span class="tag">Annotate and review your lesson recordings.</span>
-          <span class="go">Watch demo →</span>
+
+      <li class="app live has-badge">
+        <a class="app-link" href="https://youtu.be/Ts8q0VvgHOk" target="_blank" rel="noopener">
+          <img class="app-icon" src="assets/icons/timeliner.png" width="48" height="48" alt="" aria-hidden="true" />
+          <div class="app-meta">
+            <span class="app-title-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong>Timeliner</strong>
+              <span class="badge">Coming soon</span>
+            </span>
+            <span class="tag">Annotate and review your lesson recordings.</span>
+          </div>
         </a>
+        <div class="app-actions">
+          <span class="go" aria-hidden="true">Watch demo →</span>
+        </div>
       </li>
-      <li class="app live">
-        <span class="badge">Coming soon</span>
-        <a href="timeliner-mini/">
-          <strong>Timeliner Mini</strong>
-          <span class="tag">Review lessons on your phone.</span>
-          <span class="go">Learn more &rarr;</span>
+
+      <li class="app live has-badge">
+        <a class="app-link" href="timeliner-mini/">
+          <img class="app-icon" src="assets/icons/timeliner-mini.png" width="48" height="48" alt="" aria-hidden="true" />
+          <div class="app-meta">
+            <span class="app-title-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong>Timeliner Mini</strong>
+              <span class="badge">Coming soon</span>
+            </span>
+            <span class="tag">Review lessons on your phone.</span>
+          </div>
         </a>
+        <div class="app-actions">
+          <span class="go" aria-hidden="true">Learn more &rarr;</span>
+        </div>
       </li>
+
       <li class="app live">
-        <a href="https://fiddle-app.github.io/practice">
-          <strong>Practice Buddy</strong>
-          <span class="tag">A practice timer with built-in micro-breaks.</span>
-          <span class="go">Open →</span>
+        <a class="app-link" href="https://fiddle-app.github.io/practice">
+          <img class="app-icon" src="assets/icons/practice-buddy.png" width="48" height="48" alt="" aria-hidden="true" />
+          <div class="app-meta">
+            <span class="app-title-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong>Practice Buddy</strong>
+            </span>
+            <span class="tag">A practice timer with built-in micro-breaks.</span>
+          </div>
         </a>
+        <div class="app-actions">
+          <span class="go" aria-hidden="true">Open →</span>
+        </div>
       </li>
       <!-- Intonio hidden from the home page for now (Casey 2026-12-02); its page stays at intonio/support/.
       <li class="app live">
