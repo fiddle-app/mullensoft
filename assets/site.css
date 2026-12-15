@@ -461,7 +461,9 @@ body.page-doc header .sub {
 body.page-app header .meta,
 body.page-doc header .meta,
 body.page-app header .updated,
-body.page-doc header .updated {
+body.page-doc header .updated,
+body.page-app header .effective,
+body.page-doc header .effective {
   margin: 1rem 0 0;
   padding-top: 0.9rem;
   border-top: 1px solid var(--border);
