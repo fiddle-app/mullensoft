@@ -614,9 +614,7 @@ body.page-doc header .effective {
 
 /* Demo video tucked inside the header/sidebar card (YouTube façade overlay) */
 .sidebar-video {
-  margin: 0.95rem 0 0;
-  padding-top: 0.95rem;
-  border-top: 1px solid var(--border);
+  margin: 0.85rem 0 0;
 }
 
 .video-yt {
