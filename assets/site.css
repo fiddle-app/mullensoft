@@ -790,7 +790,7 @@ body.page-doc main {
 .intro {
   padding: 1.4rem 1.55rem;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--pumpkin);
+  border-left: 3px solid var(--green-live);
   border-radius: var(--radius);
   background-color: var(--surface);
   margin-bottom: 2.25rem;
@@ -887,7 +887,7 @@ body.page-doc main li {
 
 body.page-app main li::marker,
 body.page-doc main li::marker {
-  color: var(--pumpkin);
+  color: var(--green-live);
 }
 
 body.page-app main strong,
@@ -932,50 +932,255 @@ ul.feat p {
 }
 
 /* Structured app cards inside doc pages (e.g. Tune-Sync Apps) */
-body.page-doc .apps {
+body.page-doc main ul.apps {
   list-style: none;
   padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.9rem;
-}
-
-body.page-doc .app {
   margin: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background-color: var(--surface);
-  padding: 1.15rem 1.35rem;
+  overflow: hidden;
 }
 
-body.page-doc .app.soon {
-  border-style: dashed;
-  border-color: var(--border-strong);
+body.page-doc main .app {
+  position: relative;
+  margin: 0;
+  padding: 1.15rem 1.35rem 1.15rem 1.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  transition: background-color 0.14s ease, border-left-color 0.14s ease;
 }
 
-body.page-doc .app .badge {
-  float: right;
-  margin-left: 0.75rem;
+body.page-doc main .app:last-child {
+  border-bottom: 0;
 }
 
-body.page-doc .app strong {
-  display: block;
-  font-size: 1.08rem;
-  font-weight: 600;
+body.page-doc main .app.live:hover,
+body.page-doc main .app.live:focus-within {
+  background-color: var(--surface-hover);
+  border-left-color: var(--pumpkin);
+}
+
+body.page-doc main .app.soon {
+  opacity: 0.78;
+}
+
+body.page-doc main .app-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.15rem;
+}
+
+body.page-doc main .app-link {
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  flex: 1 1 240px;
+  min-width: 0;
   color: var(--cream);
+  text-decoration: none;
 }
 
-body.page-doc .app .on {
-  display: inline-block;
-  margin-top: 0.15rem;
+body.page-doc main a.app-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+body.page-doc main a.app-link:focus-visible {
+  outline: 2px solid var(--pumpkin);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+body.page-doc main .app .app-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background-color: #0d0d0d;
+  display: block;
+  object-fit: cover;
+}
+
+body.page-doc main .app .app-icon-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  background-color: var(--bg);
   font-family: var(--mono);
-  font-size: 0.86rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--cream-soft);
 }
 
-body.page-doc .app p {
-  margin: 0.45rem 0 0;
+body.page-doc main .app-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+body.page-doc main .app-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+body.page-doc main .status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background-color: var(--green-live);
+  box-shadow: 0 0 0 2px rgba(77, 153, 102, 0.18);
+}
+
+body.page-doc main .app.has-badge .status-dot {
+  background-color: var(--brass);
+  box-shadow: 0 0 0 2px rgba(200, 150, 60, 0.18);
+}
+
+body.page-doc main .app strong {
+  display: inline;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+
+body.page-doc main .app .on {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--cream-soft);
+}
+
+body.page-doc main .app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-left: auto;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+body.page-doc main .app .go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 36px;
+  min-width: 126px;
+  padding: 0 0.9rem;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #25211d 0%, #1c1916 100%);
+  border: 1px solid #3f3830;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.page-doc main .app .go .arrow {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--pumpkin);
+}
+
+body.page-doc main .app.live:hover .go,
+body.page-doc main .app.live:focus-within .go {
+  background: linear-gradient(180deg, #2e241d 0%, #241b15 100%);
+  border-color: var(--pumpkin);
+  color: #fff8ef;
+}
+
+body.page-doc main .app.has-badge .go {
+  background: #171512;
+  border-color: #2f2a24;
+  box-shadow: none;
   color: var(--cream-dim);
+}
+
+body.page-doc main .app.has-badge:hover .go,
+body.page-doc main .app.has-badge:focus-within .go {
+  background: #1e1b18;
+  border-color: #5b4d3f;
+  color: var(--cream);
+}
+
+body.page-doc main .app .stores {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+body.page-doc main .app .stores a {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  border-radius: 6px;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+body.page-doc main .app .stores img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+body.page-doc main .app .stores a:hover,
+body.page-doc main .app .stores a:focus-visible {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  outline: 2px solid var(--pumpkin);
+  outline-offset: 2px;
+}
+
+body.page-doc main .app .app-desc {
+  margin: 0.65rem 0 0;
+  padding-left: calc(48px + 1.05rem);
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  body.page-doc main .app {
+    padding: 1rem 1rem 1rem 0.95rem;
+  }
+
+  body.page-doc main .app-actions {
+    width: 100%;
+    margin-left: 0;
+    padding-left: calc(48px + 1.05rem);
+    justify-content: flex-start;
+    white-space: normal;
+  }
+
+  body.page-doc main .app .go {
+    min-width: 0;
+    padding: 0 0.85rem;
+  }
+
+  body.page-doc main .app .app-desc {
+    padding-left: 0;
+  }
 }
 
 /* Tables */
