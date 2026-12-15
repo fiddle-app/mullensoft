@@ -288,7 +288,7 @@ body.page-home .app .go {
   border: 1px solid #3f3830;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
   color: var(--cream);
-  font-family: var(--font);
+  font-family: var(--sans);
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -378,6 +378,12 @@ body.page-home footer p {
     margin-left: 0;
     padding-left: calc(48px + 1.05rem);
     justify-content: flex-start;
+    white-space: normal;
+  }
+
+  body.page-home .app .go {
+    min-width: 0;
+    padding: 0 0.85rem;
   }
 }
 
@@ -392,7 +398,7 @@ body.page-doc .shell {
   margin: 0 auto;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.25rem) 3rem;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.25rem;
   flex: 1;
 }
@@ -442,6 +448,7 @@ body.page-doc .shell {
 /* Sticky left sidebar header */
 body.page-app header,
 body.page-doc header {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background-color: var(--surface);
@@ -689,7 +696,7 @@ body.page-doc header .effective {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--font);
+  font-family: var(--sans);
   font-size: 0.86rem;
   font-weight: 600;
   color: #f5efe6;
@@ -1113,6 +1120,10 @@ body.page-doc footer {
   padding: 0 clamp(1.25rem, 4vw, 2.25rem) 2.75rem;
 }
 
+body.page-app.has-sidebar-video footer {
+  max-width: 1160px;
+}
+
 .footer-inner {
   padding-top: 1.35rem;
   border-top: 1px solid var(--border);
@@ -1193,7 +1204,7 @@ body.page-doc footer a:hover {
 #zoom button:focus-visible {
   border-color: var(--pumpkin);
   color: var(--pumpkin);
-  background: var(--surface-raised);
+  background: var(--surface-hover);
   outline: none;
 }
 
