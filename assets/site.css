@@ -233,6 +233,19 @@ body.page-home .app-title-row {
   gap: 0.55rem;
 }
 
+/* "Coming soon": a small badge floating at the top centre of its row, out of the row's layout */
+body.page-home .app .badge {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.05rem 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 body.page-home .app strong {
   font-size: 1.12rem;
   font-weight: 600;
