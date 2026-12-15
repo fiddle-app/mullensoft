@@ -359,15 +359,6 @@ body.page-home footer {
   padding-bottom: 2.75rem;
 }
 
-body.page-home footer p {
-  margin: 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  color: var(--cream-soft);
-}
-
 @media (max-width: 640px) {
   body.page-home .app {
     padding: 1rem 1rem 1rem 0.95rem;
@@ -1189,12 +1180,14 @@ body.page-app.has-sidebar-video footer {
   margin: 0;
 }
 
+body.page-home footer a,
 body.page-app footer a,
 body.page-doc footer a {
   color: var(--cream-soft);
   text-decoration: none;
 }
 
+body.page-home footer a:hover,
 body.page-app footer a:hover,
 body.page-doc footer a:hover {
   color: var(--pumpkin);
