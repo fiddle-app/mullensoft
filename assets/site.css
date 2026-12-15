@@ -211,10 +211,10 @@ body.page-home .app-link:focus-visible {
 }
 
 body.page-home .app-icon {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border-radius: var(--radius);
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 12px;
   border: 1px solid var(--border-strong);
   background-color: #0d0d0d;
   display: block;
@@ -231,20 +231,6 @@ body.page-home .app-title-row {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-}
-
-body.page-home .status-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-radius: 50%;
-  background-color: var(--green-live);
-  box-shadow: 0 0 0 2px rgba(77, 153, 102, 0.18);
-}
-
-body.page-home .app.has-badge .status-dot {
-  background-color: var(--brass);
-  box-shadow: 0 0 0 2px rgba(200, 150, 60, 0.18);
 }
 
 body.page-home .app strong {
@@ -365,7 +351,7 @@ body.page-home footer {
   body.page-home .app-actions {
     width: 100%;
     margin-left: 0;
-    padding-left: calc(48px + 1.05rem);
+    padding-left: calc(56px + 1.05rem);
     justify-content: flex-start;
     white-space: normal;
   }
@@ -1029,20 +1015,6 @@ body.page-doc main .app-title-row {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-}
-
-body.page-doc main .status-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-radius: 50%;
-  background-color: var(--green-live);
-  box-shadow: 0 0 0 2px rgba(77, 153, 102, 0.18);
-}
-
-body.page-doc main .app.has-badge .status-dot {
-  background-color: var(--brass);
-  box-shadow: 0 0 0 2px rgba(200, 150, 60, 0.18);
 }
 
 body.page-doc main .app strong {
