@@ -150,7 +150,7 @@ body.page-home main {
   padding-bottom: 3.5rem;
 }
 
-body.page-home .apps {
+.apps {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -160,7 +160,7 @@ body.page-home .apps {
   overflow: hidden;
 }
 
-body.page-home .app {
+.app {
   position: relative;
   display: flex;
   flex-wrap: wrap;
@@ -172,21 +172,21 @@ body.page-home .app {
   transition: background-color 0.14s ease, border-left-color 0.14s ease;
 }
 
-body.page-home .app:last-child {
+.app:last-child {
   border-bottom: 0;
 }
 
-body.page-home .app.live:hover,
-body.page-home .app.live:focus-within {
+.app.live:hover,
+.app.live:focus-within {
   background-color: var(--surface-hover);
   border-left-color: var(--pumpkin);
 }
 
-body.page-home .app.soon {
+.app.soon {
   opacity: 0.68;
 }
 
-body.page-home .app-link {
+.app-link {
   display: flex;
   align-items: center;
   gap: 1.05rem;
@@ -196,19 +196,19 @@ body.page-home .app-link {
   text-decoration: none;
 }
 
-body.page-home .app-link::after {
+.app-link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-body.page-home .app-link:focus-visible {
+.app-link:focus-visible {
   outline: 2px solid var(--pumpkin);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
-body.page-home .app-icon {
+.app-icon {
   width: 56px;
   height: 56px;
   flex: 0 0 56px;
@@ -219,12 +219,12 @@ body.page-home .app-icon {
   object-fit: cover;
 }
 
-body.page-home .app-meta {
+.app-meta {
   min-width: 0;
   flex: 1;
 }
 
-body.page-home .app-title-row {
+.app-title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -232,7 +232,7 @@ body.page-home .app-title-row {
 }
 
 /* "Coming soon": a small badge floating at the top centre of its row, out of the row's layout */
-body.page-home .app .badge {
+.app .badge {
   position: absolute;
   top: 0.35rem;
   left: 50%;
@@ -244,14 +244,14 @@ body.page-home .app .badge {
   pointer-events: none;
 }
 
-body.page-home .app strong {
+.app strong {
   font-size: 1.12rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--cream);
 }
 
-body.page-home .app .tag {
+.app .tag {
   display: block;
   margin-top: 0.22rem;
   font-size: 1rem;
@@ -259,7 +259,7 @@ body.page-home .app .tag {
   color: var(--cream-dim);
 }
 
-body.page-home .app-actions {
+.app-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -270,7 +270,7 @@ body.page-home .app-actions {
   pointer-events: none;
 }
 
-body.page-home .app .go {
+.app .go {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -291,29 +291,29 @@ body.page-home .app .go {
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-body.page-home .app .go .arrow {
+.app .go .arrow {
   font-family: var(--mono);
   font-size: 0.95rem;
   line-height: 1;
   color: var(--pumpkin);
 }
 
-body.page-home .app.live:hover .go,
-body.page-home .app.live:focus-within .go {
+.app.live:hover .go,
+.app.live:focus-within .go {
   background: linear-gradient(180deg, #2e241d 0%, #241b15 100%);
   border-color: var(--pumpkin);
   color: #fff8ef;
 }
 
-body.page-home .app.has-badge .go {
+.app.has-badge .go {
   background: #171512;
   border-color: #2f2a24;
   box-shadow: none;
   color: var(--cream-dim);
 }
 
-body.page-home .app.has-badge:hover .go,
-body.page-home .app.has-badge:focus-within .go {
+.app.has-badge:hover .go,
+.app.has-badge:focus-within .go {
   background: #1e1b18;
   border-color: #5b4d3f;
   color: var(--cream);
@@ -337,19 +337,19 @@ body.page-home footer {
     border-radius: 0;
   }
 
-  body.page-home .app {
+  .app {
     gap: 0;
     padding: 1rem 1.25rem;
     border-left: 0;
   }
 
   /* Pressed state */
-  body.page-home .app.live:active {
+  .app.live:active {
     background-color: #26221d;
   }
 
   /* The tag line runs the full row width, under the icon and the name. */
-  body.page-home .app-link {
+  .app-link {
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr);
     align-items: center;
@@ -358,31 +358,31 @@ body.page-home footer {
     -webkit-tap-highlight-color: rgba(207, 106, 44, 0.18);
   }
 
-  body.page-home .app-meta {
+  .app-meta {
     display: contents;
   }
 
-  body.page-home .app-title-row {
+  .app-title-row {
     flex-wrap: nowrap;
     padding-right: 7rem; /* room for the .go words; the longest name, "Timeliner Mini", still fits at 375 px */
   }
 
-  body.page-home .app .tag {
+  .app .tag {
     grid-column: 1 / -1;
     margin-top: 0;
   }
 
   /* "Learn more" / "Open" is a text link at the right end of the name line. */
-  body.page-home .app-actions {
+  .app-actions {
     display: contents;
   }
 
-  body.page-home .app .go,
-  body.page-home .app.live:hover .go,
-  body.page-home .app.live:focus-within .go,
-  body.page-home .app.has-badge .go,
-  body.page-home .app.has-badge:hover .go,
-  body.page-home .app.has-badge:focus-within .go {
+  .app .go,
+  .app.live:hover .go,
+  .app.live:focus-within .go,
+  .app.has-badge .go,
+  .app.has-badge:hover .go,
+  .app.has-badge:focus-within .go {
     position: absolute;
     right: 1.25rem;
     top: calc(1rem + 28px); /* centre of the 56 px icon */
@@ -898,84 +898,46 @@ ul.feat p {
   color: var(--cream-dim);
 }
 
-/* Structured app cards inside doc pages (e.g. Tune-Sync Apps) */
-body.page-doc main ul.apps {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background-color: var(--surface);
-  overflow: hidden;
-}
-
-body.page-doc main .app {
+/* The app list on doc pages (Tune-Sync Apps) uses the Home page's .apps/.app rules above, plus these. */
+.app .stores {
   position: relative;
-  margin: 0;
-  padding: 1.15rem 1.35rem 1.15rem 1.25rem;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-left: 3px solid transparent;
-  border-radius: 0;
-  background-color: transparent;
-  transition: background-color 0.14s ease, border-left-color 0.14s ease;
-}
-
-body.page-doc main .app:last-child {
-  border-bottom: 0;
-}
-
-body.page-doc main .app.live:hover,
-body.page-doc main .app.live:focus-within {
-  background-color: var(--surface-hover);
-  border-left-color: var(--pumpkin);
-}
-
-body.page-doc main .app.soon {
-  opacity: 0.78;
-}
-
-body.page-doc main .app-row-top {
-  display: flex;
-  flex-wrap: wrap;
+  z-index: 2;
+  display: inline-flex;
   align-items: center;
-  gap: 0.85rem 1.15rem;
+  pointer-events: auto;
 }
 
-body.page-doc main .app-link {
-  display: flex;
+.app .stores a {
+  display: inline-flex;
   align-items: center;
-  gap: 1.05rem;
-  flex: 1 1 240px;
-  min-width: 0;
-  color: var(--cream);
-  text-decoration: none;
+  line-height: 0;
+  border-radius: 6px;
+  transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
-body.page-doc main a.app-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-body.page-doc main a.app-link:focus-visible {
-  outline: 2px solid var(--pumpkin);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-body.page-doc main .app .app-icon {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-strong);
-  background-color: #0d0d0d;
+.app .stores img {
+  height: 36px;
+  width: auto;
   display: block;
-  object-fit: cover;
 }
 
-body.page-doc main .app .app-icon-placeholder {
+.app .stores a:hover,
+.app .stores a:focus-visible {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  outline: 2px solid var(--pumpkin);
+  outline-offset: 2px;
+}
+
+.app .app-desc {
+  flex: 0 0 100%;
+  margin: 0;
+  padding-left: calc(56px + 1.05rem);
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+}
+
+.app .app-icon.app-icon-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -988,150 +950,34 @@ body.page-doc main .app .app-icon-placeholder {
   color: var(--cream-soft);
 }
 
-body.page-doc main .app-meta {
-  min-width: 0;
-  flex: 1;
+body.page-doc main ul.apps {
+  margin-bottom: 2.25rem;
 }
 
-body.page-doc main .app-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-body.page-doc main .app strong {
-  display: inline;
-  font-size: 1.12rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--cream);
-}
-
-body.page-doc main .app .on {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.94rem;
-  color: var(--cream-soft);
-}
-
-body.page-doc main .app-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.65rem;
-  margin-left: auto;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-body.page-doc main .app .go {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  height: 36px;
-  min-width: 126px;
-  padding: 0 0.9rem;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #25211d 0%, #1c1916 100%);
-  border: 1px solid #3f3830;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
-  color: var(--cream);
-  font-family: var(--sans);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-body.page-doc main .app .go .arrow {
-  font-family: var(--mono);
-  font-size: 0.95rem;
-  line-height: 1;
-  color: var(--pumpkin);
-}
-
-body.page-doc main .app.live:hover .go,
-body.page-doc main .app.live:focus-within .go {
-  background: linear-gradient(180deg, #2e241d 0%, #241b15 100%);
-  border-color: var(--pumpkin);
-  color: #fff8ef;
-}
-
-body.page-doc main .app.has-badge .go {
-  background: #171512;
-  border-color: #2f2a24;
-  box-shadow: none;
-  color: var(--cream-dim);
-}
-
-body.page-doc main .app.has-badge:hover .go,
-body.page-doc main .app.has-badge:focus-within .go {
-  background: #1e1b18;
-  border-color: #5b4d3f;
-  color: var(--cream);
-}
-
-body.page-doc main .app .stores {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  pointer-events: auto;
-}
-
-body.page-doc main .app .stores a {
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
-  border-radius: 6px;
-  transition: opacity 0.14s ease, transform 0.14s ease;
-}
-
-body.page-doc main .app .stores img {
-  height: 36px;
-  width: auto;
-  display: block;
-}
-
-body.page-doc main .app .stores a:hover,
-body.page-doc main .app .stores a:focus-visible {
-  opacity: 0.92;
-  transform: translateY(-1px);
-  outline: 2px solid var(--pumpkin);
-  outline-offset: 2px;
-}
-
-body.page-doc main .app .app-desc {
-  margin: 0.65rem 0 0;
-  padding-left: calc(48px + 1.05rem);
-  color: var(--cream-dim);
-  font-size: 0.95rem;
+body.page-doc .app {
+  line-height: 1.55;
 }
 
 @media (max-width: 640px) {
-  body.page-doc main .app {
-    padding: 1rem 1rem 1rem 0.95rem;
+  /* The list runs to both screen edges, as on Home. */
+  body.page-doc main ul.apps {
+    margin-left: calc(-1 * clamp(1.25rem, 4vw, 2.25rem));
+    margin-right: calc(-1 * clamp(1.25rem, 4vw, 2.25rem));
+    margin-bottom: 2.25rem;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
   }
 
-  body.page-doc main .app-actions {
-    width: 100%;
-    margin-left: 0;
-    padding-left: calc(48px + 1.05rem);
-    justify-content: flex-start;
-    white-space: normal;
-  }
-
-  body.page-doc main .app .go {
-    min-width: 0;
-    padding: 0 0.85rem;
-  }
-
-  body.page-doc main .app .app-desc {
+  .app .app-desc {
+    order: 1;
+    margin-top: 0.6rem;
     padding-left: 0;
+  }
+
+  .app .stores {
+    order: 2;
+    margin-top: 0.6rem;
   }
 }
 
