@@ -161,12 +161,22 @@
   </footer>
 
   <!-- A click on a screenshot shows its full-size copy here. The Close button, a click anywhere, Esc or the browser's Back closes it;
-       the arrow keys step through the screenshots. Without this script the link opens the full-size image itself. -->
-  <dialog id="zoom"><button type="button">Close &times;</button><img alt="" /></dialog>
+       the Back/Forward buttons and arrow keys step through the screenshots. Without this script the link opens the full-size image itself. -->
+  <dialog id="zoom">
+    <div class="zoom-stage">
+      <button type="button" class="zoom-nav zoom-prev" aria-label="Previous screenshot" title="Previous (&larr;)">&larr;</button>
+      <div class="zoom-frame">
+        <img alt="" />
+        <button type="button" class="zoom-close">Close &times;</button>
+      </div>
+      <button type="button" class="zoom-nav zoom-next" aria-label="Next screenshot" title="Next (&rarr;)">&rarr;</button>
+    </div>
+  </dialog>
   <script>
     (function () {
       var links = Array.prototype.slice.call(document.querySelectorAll('.shots a'));
       var dlg = document.getElementById('zoom'), big = dlg.querySelector('img'), at = 0;
+      var prev = dlg.querySelector('.zoom-prev'), next = dlg.querySelector('.zoom-next');
       if (!dlg.showModal) return;
       function show(i) {
         at = (i + links.length) % links.length;
@@ -179,6 +189,8 @@
           history.pushState({ zoom: true }, '');   // so Back closes the screenshot instead of leaving the page
         });
       });
+      prev.addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
+      next.addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
       dlg.addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('close', function () { if (history.state && history.state.zoom) history.back(); });
       window.addEventListener('popstate', function () { if (dlg.open) dlg.close(); });

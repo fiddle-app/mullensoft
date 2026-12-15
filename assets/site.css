@@ -1105,12 +1105,24 @@ body.page-doc footer a:hover {
   background: transparent;
   max-width: none;
   max-height: none;
-  overflow: hidden;
+  overflow: visible;
   cursor: zoom-out;
 }
 
 #zoom::backdrop {
   background: rgba(10, 9, 8, 0.9);
+}
+
+#zoom .zoom-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+#zoom .zoom-frame {
+  position: relative;
+  display: inline-flex;
 }
 
 #zoom img {
@@ -1126,20 +1138,62 @@ body.page-doc footer a:hover {
 }
 
 #zoom button {
+  font-family: var(--mono);
+  cursor: pointer;
+  color: var(--cream);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+#zoom button:hover,
+#zoom button:focus-visible {
+  border-color: var(--pumpkin);
+  color: var(--pumpkin);
+  background: var(--surface-raised);
+  outline: none;
+}
+
+#zoom .zoom-close {
   position: absolute;
   top: 12px;
   right: 12px;
-  font-family: var(--mono);
   font-size: 0.92rem;
-  cursor: pointer;
-  color: var(--cream);
-  background: var(--bg);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
   padding: 0.42rem 0.9rem;
+  white-space: nowrap;
 }
 
-#zoom button:hover {
-  border-color: var(--pumpkin);
-  color: var(--pumpkin);
+#zoom .zoom-nav {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  #zoom {
+    padding: 0 7rem;
+  }
+
+  #zoom img {
+    max-width: calc(96vw - 16rem);
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+
+  #zoom .zoom-close {
+    top: 0;
+    right: auto;
+    left: calc(100% + 1rem);
+  }
+
+  #zoom .zoom-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    font-size: 1.35rem;
+    line-height: 1;
+    padding: 0;
+  }
 }
