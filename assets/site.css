@@ -895,7 +895,7 @@ main .updated {
 }
 
 /* Feature card list (e.g. Timeliner, Timeliner Mini) */
-ul.feat {
+body.page-app main ul.feat {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -903,7 +903,13 @@ ul.feat {
   gap: 0.9rem;
 }
 
-ul.feat li {
+@media (min-width: 700px) {
+  body.page-app main ul.feat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body.page-app main ul.feat li {
   margin: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
