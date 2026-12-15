@@ -785,11 +785,6 @@ body.page-doc main {
 }
 
 .intro {
-  padding: 1.4rem 1.55rem;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--green-live);
-  border-radius: var(--radius);
-  background-color: var(--surface);
   margin-bottom: 2.25rem;
 }
 
@@ -803,10 +798,10 @@ body.page-doc main {
 }
 
 .lead {
-  font-size: 1.12rem;
+  font-size: 1.2rem;
   font-weight: 400;
   color: var(--cream);
-  line-height: 1.58;
+  line-height: 1.5;
 }
 
 .intro .lead {
