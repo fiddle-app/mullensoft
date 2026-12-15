@@ -117,7 +117,7 @@ body.page-home footer {
 
 body.page-home header {
   padding-top: clamp(2.75rem, 7vw, 4.75rem);
-  padding-bottom: 1.75rem;
+  padding-bottom: 0;
 }
 
 body.page-home .masthead {
@@ -126,8 +126,6 @@ body.page-home .masthead {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border);
 }
 
 body.page-home h1 {
