@@ -725,12 +725,12 @@ body.page-doc header .effective {
   outline-offset: 2px;
 }
 
-/* "Watch the demo": one pill in the centre of the poster, holding the YouTube play button and the words */
+/* "Watch the demo": one pill at the bottom edge of the poster, clear of the phone in the picture, holding the YouTube play button and the words */
 .video-yt-label {
   position: absolute;
-  top: 50%;
+  bottom: 0.6rem;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -752,7 +752,7 @@ body.page-doc header .effective {
 
 .video-yt:hover .video-yt-label,
 .video-yt:focus-visible .video-yt-label {
-  transform: translate(-50%, -50%) scale(1.05);
+  transform: translateX(-50%) scale(1.05);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
 }
 
