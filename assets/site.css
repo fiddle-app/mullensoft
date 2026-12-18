@@ -596,7 +596,7 @@ body.page-doc header .effective {
 .store-badges {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.6rem;
   margin: 0.9rem 0 0;
   padding-top: 0.85rem;
@@ -615,6 +615,24 @@ body.page-doc header .effective {
   height: 40px;
   width: auto;
   display: block;
+}
+
+/* A store badge for an app not yet public: the badge is left unaltered, the note sits under it */
+.store-badge-soon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.store-badge-soon-label {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pumpkin);
 }
 
 .store-badge:hover,
