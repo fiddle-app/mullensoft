@@ -418,7 +418,7 @@ body.page-doc .shell {
 @media (min-width: 900px) {
   body.page-app .shell,
   body.page-doc .shell {
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 3rem;
     align-items: start;
   }
@@ -1330,7 +1330,22 @@ body.page-doc footer a:hover {
   }
 }
 
-/* "Try it online" button beside the store badges: the .sidebar-action look, level with the 40px badge */
+/* "Try it online" button beside the store badges: the App Store badge's box (120 x 40, its corner radius), so the two sit side by side as a pair */
 .store-badges .sidebar-action {
   margin: 0;
+  line-height: 0;
+}
+
+.store-badges .sidebar-action a {
+  box-sizing: border-box;
+  width: 120px;
+  height: 40px;
+  min-height: 0;
+  padding: 0 6px;
+  gap: 0.3rem;
+  border-radius: 8px;
+  border-color: #a6a6a6;
+  font-size: 0.9rem;
+  line-height: 1;
+  white-space: nowrap;
 }
