@@ -1329,3 +1329,8 @@ body.page-doc footer a:hover {
     padding: 0;
   }
 }
+
+/* "Try it online" button beside the store badges: the .sidebar-action look, level with the 40px badge */
+.store-badges .sidebar-action {
+  margin: 0;
+}
