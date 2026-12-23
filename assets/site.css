@@ -874,6 +874,40 @@ body.page-doc main {
   color: var(--cream);
 }
 
+/* App page intro: three points beside one screenshot (Jam Buddy). One column under 700px. */
+.intro-points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.intro .intro-points-text p {
+  color: var(--cream);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.intro-points-text strong {
+  color: var(--pumpkin);
+}
+
+.intro-points .shots.intro-shot {
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  max-width: 300px;
+}
+
+@media (min-width: 700px) {
+  .intro-points {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 1.75rem;
+    align-items: start;
+  }
+}
+
 body.page-app main > section,
 body.page-doc main > section {
   counter-increment: section-num;
