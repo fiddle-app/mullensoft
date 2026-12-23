@@ -667,6 +667,53 @@ body.page-doc header .effective {
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
 }
 
+/* Direct-download badge (Windows, Mac): the App Store badge's box (120 x 40), drawn in CSS, no store artwork */
+.download-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: 120px;
+  height: 40px;
+  padding: 0 9px;
+  border: 1px solid #a6a6a6;
+  border-radius: 7px;
+  background-color: #000;
+  color: #fff;
+  font-family: var(--sans);
+  line-height: 1;
+}
+
+.download-badge svg {
+  flex: 0 0 22px;
+}
+
+.download-badge-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.download-badge-text small {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.download-badge-text strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The direct-download row under the store badge row (or under "Coming soon"): no second divider */
+.store-badges.direct-downloads {
+  margin-top: 0.8rem;
+  padding-top: 0;
+  border-top: 0;
+  gap: 0.6rem 1.1rem;
+}
+
 .store-badge:hover,
 .store-badge:focus-visible {
   opacity: 0.92;
