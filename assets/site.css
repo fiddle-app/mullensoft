@@ -1121,6 +1121,17 @@ figure {
   }
 }
 
+/* Landscape screenshots: a wider swipe figure on a phone, two columns from 580px. */
+.shots.wide figure {
+  flex-basis: 85%;
+}
+
+@media (min-width: 580px) {
+  .shots.wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .shots figure {
   border: 1px solid var(--border);
   border-radius: var(--radius);
