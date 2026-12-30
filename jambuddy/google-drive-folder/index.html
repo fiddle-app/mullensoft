@@ -143,7 +143,8 @@ const SECTIONS = [
     frames: [
       { img: 'a06.jpg', step: -1, tap: [657, 2071] },
       { img: 'a08.jpg', step: 0, tap: [75, 147] },
-      { img: 'a08.jpg', step: 1, veil: 'Picture to come: the menu with “Drive”, then “My Drive”' },
+      { img: 'c01.jpg', step: 0, tap: [473, 568] },
+      { img: 'c02.jpg', step: 1, tap: [317, 996] },
       { img: 'a09.jpg', step: 2, tap: [741, 147], ov: PICKER_MY_DRIVE },
       { img: 'a10.jpg', step: 2, tap: [872, 1224], ov: [{ k: 'title', t: 'My Drive', dim: 1 }, { k: 'crumb', t: ['Drive', 'My Drive'], dim: 1 }] },
       { img: 'a11.jpg', step: 3, tap: [540, 2137], ov: [CRUMB_TL] },
@@ -164,8 +165,9 @@ const SECTIONS = [
     note: 'Don’t see TuneLibrary in My Drive? Open the Google Drive app, pull down to refresh, then come back to Jam Buddy.',
     frames: [
       { img: 'a08.jpg', step: 0, tap: [75, 147] },
-      { img: 'a08.jpg', step: 1, veil: 'Picture to come: the menu with “Drive”, then “My Drive”' },
-      { img: 'a08.jpg', step: 2, ov: PICKER_MY_DRIVE, veil: 'Picture to come: My Drive with your TuneLibrary folder' },
+      { img: 'c01.jpg', step: 0, tap: [473, 568] },
+      { img: 'c02.jpg', step: 1, tap: [317, 996] },
+      { img: 'c03.jpg', step: 2, tap: [354, 996] },
       { img: 'b02.jpg', step: 3, tap: [540, 2137], ov: [{ k: 'title', t: 'TuneLibrary' }, CRUMB_TL] },
       { img: 'b03.jpg', step: 4, tap: [881, 2097], ov: [{ k: 'title', t: 'TuneLibrary', dim: 1 }, { k: 'crumb', t: ['Drive', 'My Drive', 'TuneLibrary'], dim: 1 }, DLG, { k: 'dlg-body', t: 'Allow access for "TuneLibrary".' }] },
       { img: 'b04.jpg', step: 4 }
