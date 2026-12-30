@@ -103,7 +103,7 @@
 
     <main>
       <div class="intro">
-        <p>To set up sync, Jam Buddy asks you to choose a tune library folder in your cloud drive. The folder holds your library (including recordings), and the app keeps access to that folder only. The file screen that opens belongs to Google or Apple, not to Jam Buddy, so here are the steps with pictures.</p>
+        <p>To set up sync, Jam Buddy asks you to choose a tune library folder in Google Drive. The folder holds your library (including recordings), and Jam Buddy can open only that folder. The file screen that opens belongs to Google, not to Jam Buddy, so here are the steps with pictures.</p>
       </div>
 
     <div class="platform">Android, with Google Drive</div>
@@ -130,15 +130,15 @@ const SECTIONS = [
   {
     id: 'create',
     heading: 'Create a tune library folder',
-    lead: 'In Jam Buddy, tap “Open Google Drive”. Google’s file screen opens. It may show the files on your phone, not Google Drive.',
+    lead: 'In Jam Buddy, tap “Open Google Drive”. Google’s file screen will open. It may show the files on your phone, not Google Drive.',
     steps: [
       'Tap ☰ at the top left, then “Drive”.',
       'Tap “My Drive”.',
-      'The “Can’t use this folder” message is expected here, because Google does not let an app use the whole of My Drive. Tap the New folder icon at the top. Name the folder TuneLibrary.',
+      'You will see “Can’t use this folder”. That is expected: Google does not let an app use all of My Drive. Tap the New folder icon at the top and name the folder TuneLibrary.',
       'Tap “Use this folder”.',
       'Tap “Allow”. Jam Buddy can now use this folder, and no other part of your Google Drive.'
     ],
-    note: 'The files on your phone let you create a new folder too. Create the folder only in My Drive.',
+    note: 'Create the folder in My Drive, not in the files on your phone.',
     frames: [
       { img: 'a06.jpg', step: -1, tap: [657, 2071] },
       { img: 'a08.jpg', step: 0, tap: [75, 147] },
@@ -153,7 +153,7 @@ const SECTIONS = [
   {
     id: 'connect',
     heading: 'Connect to a tune library folder you already have',
-    lead: 'Use this when another of your apps or devices already syncs with a TuneLibrary folder in your Google Drive.',
+    lead: 'Use this when one of your other apps or devices already syncs with a TuneLibrary folder in your Google Drive.',
     steps: [
       'Tap ☰ at the top left, then “Drive”.',
       'Tap “My Drive”.',
@@ -177,8 +177,8 @@ const SECTIONS = [
     heading: 'Choose your tune library folder again',
     lead: 'If Jam Buddy can no longer open your tune library folder, sync stops. Nothing on your phone is lost. In Jam Buddy, tap the gear at the top right to open Settings, then tap “Choose your tune library folder again”.',
     steps: [
-      'Google’s file screen opens at your tune library folder. Tap “Use this folder”.',
-      'Tap “Allow”. Jam Buddy starts syncing again within a minute.'
+      'Google’s file screen will open at your tune library folder. Tap “Use this folder”.',
+      'Tap “Allow”. Jam Buddy will reload and start syncing again.'
     ],
     frames: [
       { img: 'b00.jpg', step: -1, tap: [993, 195] },
