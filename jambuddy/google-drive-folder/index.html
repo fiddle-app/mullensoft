@@ -110,7 +110,7 @@
     <div id="sections"></div>
     
     <div class="platform">iPhone and iPad, with iCloud Drive</div>
-    <p class="note">This set of pictures comes later.</p>
+    <p class="note"><a href="../icloud-drive-folder/">Pictures for iPhone and iPad, with iCloud Drive</a></p>
     </main>
   </div>
 
@@ -123,7 +123,6 @@
 
 <script>
 // Tap points are in pixels of the 1080x2340 capture (frames.md).
-const PICKER_MY_DRIVE = [{ k: 'title', t: 'My Drive' }, { k: 'crumb', t: ['Drive', 'My Drive'] }];
 const CRUMB_TL = { k: 'crumb', t: ['Drive', 'My Drive', 'TuneLibrary'] };
 const DLG = { k: 'dlg-title', t: 'Allow Jam Buddy to access folder?' };
 
@@ -135,17 +134,17 @@ const SECTIONS = [
     steps: [
       'Tap ☰ at the top left, then “Drive”.',
       'Tap “My Drive”.',
-      'In My Drive, tap “Create new folder”. Name it TuneLibrary.',
+      'The “Can’t use this folder” message is expected here, because Google does not let an app use the whole of My Drive. Tap the New folder icon at the top. Name the folder TuneLibrary.',
       'Tap “Use this folder”.',
       'Tap “Allow”. Jam Buddy can now use this folder, and no other part of your Google Drive.'
     ],
-    note: 'The files on your phone show “Create new folder” too. Create the folder only in My Drive.',
+    note: 'The files on your phone let you create a new folder too. Create the folder only in My Drive.',
     frames: [
       { img: 'a06.jpg', step: -1, tap: [657, 2071] },
       { img: 'a08.jpg', step: 0, tap: [75, 147] },
       { img: 'c01.jpg', step: 0, tap: [473, 568] },
       { img: 'c02.jpg', step: 1, tap: [317, 996] },
-      { img: 'a09.jpg', step: 2, tap: [741, 147], ov: PICKER_MY_DRIVE },
+      { img: 'c04.jpg', step: 2, tap: [741, 147] },
       { img: 'a10.jpg', step: 2, tap: [872, 1224], ov: [{ k: 'title', t: 'My Drive', dim: 1 }, { k: 'crumb', t: ['Drive', 'My Drive'], dim: 1 }] },
       { img: 'a11.jpg', step: 3, tap: [540, 2137], ov: [CRUMB_TL] },
       { img: 'a12.jpg', step: 4, tap: [881, 2097], ov: [{ k: 'crumb', t: ['Drive', 'My Drive', 'TuneLibrary'], dim: 1 }, DLG] }
