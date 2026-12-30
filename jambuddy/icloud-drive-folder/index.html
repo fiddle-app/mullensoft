@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Choosing your tune library folder | Mullensoft</title>
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <style>
+    :root { --picker: "Roboto", "Helvetica Neue", Arial, sans-serif; }
+    .platform { margin: 30px 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pumpkin); }
+    section.how { border-top: 1px solid var(--border); padding: 26px 0 30px; }
+    body.page-doc main .how h2 { margin: 0 0 8px; }
+    .how-grid { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 16px; }
+    .how-text { min-width: 0; }
+    body.page-doc main .how .lead { font-size: inherit; line-height: inherit; color: var(--cream-dim); border-left: 3px solid transparent; padding-left: 12px; margin: 0 0 12px -15px; transition: border-color .3s, color .3s; }
+    body.page-doc main .how .lead.on { border-left-color: var(--pumpkin); color: var(--cream); }
+    body.page-doc main ol.steps { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    body.page-doc main ol.steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; padding: 8px 10px; border: 1px solid transparent; border-radius: var(--radius); color: var(--cream-dim); cursor: pointer; transition: background .3s, border-color .3s, color .3s; }
+    ol.steps li .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border-strong); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--cream-soft); transition: background .3s, color .3s, border-color .3s; }
+    body.page-doc main ol.steps li.on { background: var(--surface); border-color: var(--border-strong); color: var(--cream); }
+    ol.steps li.on .n { background: var(--pumpkin); border-color: var(--pumpkin); color: #12110f; }
+    ol.steps li:focus-visible, button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    body.page-doc main p.note { border: 0; border-radius: 0; background: none; padding: 0; color: var(--cream-soft); font-size: 15px; }
+
+    .still { border-top: 1px solid var(--border); padding: 26px 0 30px; }
+    .still .how-grid { margin-top: 0; align-items: center; }
+    .still .phone { justify-self: center; }
+    .still img { display: block; width: 100%; height: 100%; }
+    .still .tap { opacity: 1; }
+
+    /* the phone */
+    .phone-col { display: flex; flex-direction: column; gap: 10px; align-items: center; min-width: 0; }
+    .phone {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1206 / 2622;
+      border: 2px solid var(--border-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #000;
+      container-type: inline-size;
+    }
+    .frame { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+    .frame.on { opacity: 1; }
+    .frame img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .ov { position: absolute; white-space: nowrap; font-family: var(--picker); transform: translateY(-50%); }
+    .ov-title { left: 14.5%; top: 6.28%; font-size: 5.5cqw; font-weight: 500; color: #e8eaed; }
+    .ov-crumb { left: 3%; top: 12.05%; font-size: 4cqw; color: #9aa0a6; }
+    .ov-crumb b { font-weight: 400; color: #8ab4f8; }
+    .ov-crumb i { font-style: normal; margin: 0 2.6cqw; }
+    .dim.ov-title { color: #55585c; }
+    .dim.ov-crumb, .dim.ov-crumb b { color: #3c4043; }
+    .ov-dlg-title { left: 11%; right: 11%; top: 76.7%; white-space: normal; text-align: center; font-size: 5.2cqw; font-weight: 500; line-height: 1.2; color: #e8eaed; }
+    .ov-dlg-body { left: 12.5%; top: 82%; font-size: 4.1cqw; color: #c4c7c5; }
+    .ov-setval { left: 39.6%; top: 31.15%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 4cqw; color: #9a9a9a; }
+    .veil {
+      position: absolute; left: 8%; right: 8%; top: 38%;
+      padding: 4cqw; text-align: center;
+      border: 1px dashed var(--brass); border-radius: 3cqw;
+      background: rgba(18, 17, 15, 0.92); color: var(--brass);
+      font-family: var(--sans); font-size: 4.6cqw; font-weight: 700; line-height: 1.3;
+    }
+    .tap {
+      position: absolute; width: 15cqw; height: 15cqw;
+      margin: -7.5cqw 0 0 -7.5cqw; border-radius: 50%;
+      border: 0.9cqw solid var(--pumpkin);
+      background: rgba(207, 106, 44, 0.22);
+      box-shadow: 0 0 0 0.5cqw rgba(18, 17, 15, 0.55);
+      opacity: 0; pointer-events: none;
+    }
+    .frame.on .tap { opacity: 1; animation: pulse 1.1s ease-in-out infinite; }
+    .frame.on .tap.press { animation: press .5s ease-out forwards; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+    @keyframes press { 0% { transform: scale(1.1); } 40% { transform: scale(.6); background: rgba(207, 106, 44, 0.8); } 100% { transform: scale(1.7); opacity: 0; } }
+    .controls { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .controls button {
+      font: inherit; font-size: 14px; font-weight: 700;
+      color: var(--cream); background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      padding: 5px 14px; cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--brass); }
+    .count { font-size: 13px; color: var(--cream-soft); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
+
+    @media (max-width: 640px) {
+      .how-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .phone { max-width: 250px; }
+      body.page-doc main .how .lead { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .frame { transition: none; }
+      .frame.on .tap, .frame.on .tap.press { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body class="page-doc">
+  <div class="shell">
+    <p class="eyebrow"><a href="../">Jam Buddy</a></p>
+    <header>
+      <div class="sidebar-brand">
+        <img class="app-icon" src="../../assets/icons/jam-buddy.png" width="56" height="56" alt="" aria-hidden="true" />
+        <div>
+          <h1>Choosing your tune library folder</h1>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="intro">
+      <p>To set up sync, Jam Buddy asks you to choose a tune library folder in iCloud Drive. The folder holds your library (including recordings), and this app keeps access to that folder only. The file screen that opens belongs to Apple, not to Jam Buddy, so here are the steps with pictures.</p>
+      <p>This page is for iPhone. The screens on an iPad look similar.</p>
+    </div>
+
+    <div class="platform">iPhone, with iCloud Drive</div>
+    <div id="sections"></div>
+
+    <section class="still" aria-label="If Browse opens On My iPhone">
+      <div class="how-grid">
+        <div class="phone">
+          <img src="i09.jpg" alt="Apple’s file screen showing “On My iPhone”, with the back arrow marked." />
+          <div class="tap" style="left: 9.2%; top: 12.7%;"></div>
+        </div>
+        <p class="note">If “Browse” opens “On My iPhone”, do not tap “Open” there. Tap the back arrow, then “iCloud Drive”.</p>
+      </div>
+    </section>
+
+    <div class="platform">Android, with Google Drive</div>
+    <p class="note"><a href="../google-drive-folder/">Pictures for Android, with Google Drive</a></p>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p><a href="../../">Mullensoft</a> · <a href="../privacy/">Privacy policy</a> · <a href="../">Jam Buddy</a></p>
+      <p>© 2026 Casey Mullen</p>
+    </div>
+  </footer>
+
+<script>
+// Tap points are in pixels of the 1206x2622 capture (frames.md).
+const SECTIONS = [
+  {
+    id: 'create',
+    heading: 'Create a tune library folder in iCloud Drive',
+    lead: 'In Jam Buddy, tap “Set up sync” at the top of the home screen. “Sync Center” will open.',
+    steps: [
+      'Tap “Create a tune library folder in iCloud Drive”.',
+      'Read “Open iCloud Drive”, then tap the “Open iCloud Drive” button. Apple’s file screen will open.',
+      'At “Recents”, tap “Browse” at the bottom.',
+      'Tap “iCloud Drive”.',
+      'With “iCloud Drive” showing, tap “Open” at the top right. Do not open any folder. This app will create the TuneLibrary folder there.'
+    ],
+    frames: [
+      { img: 'i05.jpg', step: 0, tap: [600, 1154] },
+      { img: 'i06.jpg', step: 1, tap: [792, 2181] },
+      { img: 'i08.jpg', step: 2, tap: [858, 2460] },
+      { img: 'i10.jpg', step: 3, tap: [603, 1157] },
+      { img: 'i11.jpg', step: 4, tap: [1044, 333] }
+    ]
+  },
+  {
+    id: 'connect',
+    heading: 'I already have a tune library folder in iCloud Drive',
+    lead: 'Use this when another of your apps or devices already syncs with a TuneLibrary folder in your iCloud Drive. In Jam Buddy, tap “Set up sync” at the top of the home screen.',
+    steps: [
+      'Tap “I already have a tune library folder in iCloud Drive”.',
+      'Read “Find your tune library folder in iCloud Drive”, then tap “Open iCloud Drive”. Apple’s file screen will open.',
+      'At “Recents”, tap “Browse” at the bottom.',
+      'Tap “iCloud Drive”.',
+      'When TuneLibrary is at the top of iCloud Drive, tap “Open” at the top right without opening any folder.'
+    ],
+    frames: [
+      { img: 'i05.jpg', step: 0, tap: [600, 1498] },
+      { img: 'i07.jpg', step: 1, tap: [792, 2074] },
+      { img: 'i08.jpg', step: 2, tap: [858, 2460] },
+      { img: 'i10.jpg', step: 3, tap: [603, 1157] },
+      { img: 'i11.jpg', step: 4, tap: [1044, 333] }
+    ]
+  }
+];
+
+const HOLD_MS = 3400, PRESS_MS = 2800, END_MS = 3600;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function overlay(o) {
+  const d = el('div', 'ov ov-' + o.k + (o.dim ? ' dim' : ''));
+  if (o.k === 'crumb') {
+    o.t.forEach((part, i) => {
+      if (i) d.appendChild(el('i', '', '›'));
+      d.appendChild(el(i === o.t.length - 1 ? 'b' : 'span', '', part));
+    });
+  } else {
+    d.textContent = o.t;
+  }
+  return d;
+}
+
+function build(sec) {
+  const s = el('section', 'how');
+  s.id = sec.id;
+  s.appendChild(el('h2', '', sec.heading));
+  const grid = el('div', 'how-grid');
+  const col = el('div', 'phone-col');
+  const phone = el('div', 'phone');
+  const frames = sec.frames.map((f, i) => {
+    const fr = el('div', 'frame' + (i === 0 ? ' on' : ''));
+    const img = el('img');
+    img.src = f.img;
+    img.alt = f.step < 0 ? sec.lead : sec.steps[f.step];
+    fr.appendChild(img);
+    (f.ov || []).forEach(o => fr.appendChild(overlay(o)));
+    if (f.veil) fr.appendChild(el('div', 'veil', f.veil));
+    if (f.tap) {
+      const t = el('div', 'tap');
+      t.style.left = (f.tap[0] / 1206 * 100) + '%';
+      t.style.top = (f.tap[1] / 2622 * 100) + '%';
+      fr.appendChild(t);
+    }
+    phone.appendChild(fr);
+    return fr;
+  });
+  const controls = el('div', 'controls');
+  const prev = el('button', '', 'Previous'); prev.type = 'button';
+  const play = el('button', '', reduced ? 'Play' : 'Pause'); play.type = 'button';
+  const next = el('button', '', 'Next'); next.type = 'button';
+  const count = el('span', 'count');
+  controls.append(prev, play, next, count);
+  col.append(phone, controls);
+
+  const text = el('div', 'how-text');
+  const lead = el('p', 'lead', sec.lead);
+  const ol = el('ol', 'steps');
+  const lis = sec.steps.map((t, i) => {
+    const li = el('li');
+    li.tabIndex = 0;
+    li.append(el('span', 'n', String(i + 1)), el('span', '', t));
+    ol.appendChild(li);
+    return li;
+  });
+  text.append(lead, ol);
+  if (sec.note) text.appendChild(el('p', 'note', sec.note));
+  grid.append(col, text);
+  s.appendChild(grid);
+
+  let cur = 0, playing = !reduced, visible = false, timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  function show(i) {
+    cur = (i + frames.length) % frames.length;
+    const f = sec.frames[cur];
+    frames.forEach((fr, k) => {
+      fr.classList.toggle('on', k === cur);
+      const t = fr.querySelector('.tap');
+      if (t) t.classList.remove('press');
+    });
+    lead.classList.toggle('on', f.step < 0);
+    lis.forEach((li, k) => li.classList.toggle('on', k === f.step));
+    count.textContent = (cur + 1) + ' of ' + frames.length;
+    schedule();
+  }
+  function schedule() {
+    clear();
+    if (!playing || !visible) return;
+    const f = sec.frames[cur];
+    const tap = frames[cur].querySelector('.tap');
+    if (tap) timers.push(setTimeout(() => tap.classList.add('press'), PRESS_MS));
+    timers.push(setTimeout(() => show(cur + 1), cur === frames.length - 1 ? END_MS : HOLD_MS));
+  }
+  prev.onclick = () => show(cur - 1);
+  next.onclick = () => show(cur + 1);
+  play.onclick = () => { playing = !playing; play.textContent = playing ? 'Pause' : 'Play'; schedule(); };
+  lis.forEach((li, k) => {
+    const go = () => show(sec.frames.findIndex(f => f.step === k));
+    li.onclick = go;
+    li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; schedule(); }, { threshold: 0.25 }).observe(phone);
+  } else {
+    visible = true;
+  }
+  show(0);
+  return s;
+}
+
+const host = document.getElementById('sections');
+SECTIONS.forEach(sec => host.appendChild(build(sec)));
+</script>
+</body>
+</html>
